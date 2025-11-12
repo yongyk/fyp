@@ -1,0 +1,106 @@
+﻿@model Article
+@{
+    ViewData["Title"] = "Create Article";
+}
+<body style="margin-top:100px;">
+    <form method="post" enctype="multipart/form-data">
+        <div class="border p-3 mt-4">
+            <div class="row pb-2">
+                <h2>Create Article</h2>
+                <hr />
+            </div>
+           @*<input asp-for="Id" hidden />*@
+         @* <input asp-for="ImageUrl" hidden /> *@
+
+            <div class="row">
+                <div class="col-10">
+                    <div class="mb-3 row p-1">
+                        <label class="p-0" asp-for="Title"></label>
+                        <input asp-for="Title" type="text" class="form-control" />
+                        <span asp-validation-for="Title" class="text-danger"></span>
+                    </div>
+                    <div class="mb-3 row p-1">
+                        <label class="p-0" asp-for="Content"></label>
+                        <textarea asp-for="Content" class="form-control" ></textarea>
+                      <span asp-validation-for="Content" class="text-danger"></span>
+
+                    </div>
+                    <div class="mb-3 row p-1">
+                        <label class="p-0" asp-for="Author"></label>
+                        <input asp-for="Author" type="text" class="form-control" />
+                        <span asp-validation-for="Author" class="text-danger"></span>
+                    </div>
+                    <div class="mb-3 row p-1">
+                        <label asp-for="DateCreated" class="control-label"></label>
+                        <input asp-for="DateCreated" class="form-control" type="text" value="@DateTime.Now"/>
+                        <span asp-validation-for="DateCreated" class="text-danger"></span>
+                    </div>
+                  
+                    
+                    <div class="mb-3 row p-1">
+                        <label class="p-0" asp-for="ImageUrl"></label>
+                        <input type="file" name="file" class="form-control" />
+                    </div>
+                    
+
+                   
+
+
+                    <div class="row">
+                        <div class="col-6 col-md-3">
+                          
+                           
+                                <button type="submit" class="btn btn-primary form-control">
+                                    Create
+                                </button>
+                            
+
+                        </div>
+                        @*col-md-3 means that if screen is smaller than medium it will take 3 columns else it will take 6 column*@
+                        <div class="col-6 col-md-3">
+                            <a asp-controller="Article" asp-action="Index" class="btn btn-outline-secondary form-control">
+                                Back To List
+                            </a>
+                        </div>
+
+
+                    </div>
+
+                </div>
+                
+                <div class="col-2">
+                 @* <img src="@Model.ImageUrl" width="100%" style="border-radius:5px; border:1px solid #bbb9b9" /> *@
+
+                    @if (!string.IsNullOrEmpty(Model.ImageUrl))
+                    {
+                        <img src="@Model.ImageUrl" width="100%" style="border-radius:5px; border:1px solid #bbb9b9" />
+                    }
+                   
+                </div>
+                
+
+    </form>
+</body>
+
+@section Scripts {
+    <script>
+        tinymce.init({
+            selector: 'textarea',
+            // Only include plugins that are part of the free plan
+            plugins: 'anchor autolink charmap codesample emoticons image link lists media searchreplace table visualblocks wordcount',
+            toolbar: 'undo redo | blocks fontfamily fontsize | bold italic underline strikethrough | link image media table | addcomment showcomments | align lineheight | checklist numlist bullist indent outdent | emoticons charmap | removeformat',
+            setup: function (editor) {
+                editor.on('change', function () {
+                    editor.save(); // Synchronize TinyMCE content with the underlying textarea
+                });
+            }
+        });
+        document.querySelector('form').addEventListener('submit', function (e) {
+            tinymce.triggerSave();
+        });
+    </script>
+
+    @{
+        <partial name="_ValidationScriptsPartial" />
+    }
+}

@@ -1,0 +1,51 @@
+﻿@{
+    ViewData["Title"] = "Order List";
+}
+
+@using fyp.Utility
+<body style="margin-top:100px;">
+    <div class="container">
+        <div class="row pt-4 pb-3">
+            <div class="col-6">
+                <h2>Order List</h2>
+                </div>
+            
+
+           
+        </div>
+      @* <button asp-action="OrderReport" class="btn btn-primary float-end pb-3 pt-4" style="width:15%; height:15px; padding-bottom:10px;" > Order Report</button>*@
+        @if (User.IsInRole(SD.Role_Admin))
+        {
+            <div class="col-6 text-end float-end">
+                <button class="btn btn-primary" onclick="generateReport()">
+                <i class="bi bi-card-list"></i> Generate Order Report</button>
+            
+        </div>
+        }
+        <table id="myTable" class="table table-bordered table-stripped" style="width:100%">
+            <thead>
+                <tr>
+
+                    <th>ID </th>
+                    <th>Name</th>
+                    <th>Phone Number</th>
+                    <th>Email</th>
+                    <th>Status</th>
+                    <th>Total</th>
+                    <th></th>
+
+                </tr>
+            </thead>
+            
+             
+        </table>
+    </div>
+</body>
+@section Scripts {
+    <script src="~/js/order.js"></script>
+    <script>
+        function generateReport() {
+            window.location.href = '@Url.Action("GenerateReport", "Order", new { area = "Admin" })';
+        }
+    </script>
+}

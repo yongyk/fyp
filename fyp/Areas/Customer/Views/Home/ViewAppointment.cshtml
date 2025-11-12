@@ -1,0 +1,30 @@
+﻿@model IEnumerable<fyp.Models.ViewModels.SellingWithAppointmentVM>
+@{
+    ViewData["Title"] = "Your Appointments";
+}
+<body style="margin-top:100px;">
+
+<h2>Your Appointments</h2>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Weight</th>
+            <th>Product Purity</th>
+            <th>Email</th>
+            <th>Appointment Slot</th>
+        </tr>
+    </thead>
+    <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.Selling.Weight</td>
+                    <td>@item.Selling.ProductPurity</td>
+                    <td>@item.Selling.Email</td>
+                    <td>@item.AppointmentSlot?.Date @item.AppointmentSlot?.Time</td>
+                </tr>
+            }
+    </tbody>
+</table>
+</body>

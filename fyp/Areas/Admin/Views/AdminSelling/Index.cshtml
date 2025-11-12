@@ -1,0 +1,87 @@
+﻿
+@model List<Selling>
+@{
+    ViewData["Title"] = "Appointment Details";
+}
+<body style="margin-top:100px;">
+    <div class="container">
+        <div class="row pt-4 pb-3">
+            <div class="col-6">
+                <h2>Appointment List</h2>
+            </div>
+
+            <div class="col text-right">
+                <button class="btn btn-primary" onclick="generateReport()" style="float:right;"><i class="bi bi-newspaper"></i> Generate Report</button>
+            </div>
+        </div>
+        @*
+        <table class="table table-bordered table-stripped">
+            <thead>
+                <tr>
+                    <th>
+                        Appointment Id
+                    </th>
+                    <th>
+                        Customer Email
+                    </th>
+                    <th>
+                        Weight Of Gold To Sale (g)
+                    </th>
+                    <th>
+                        Gold Purity
+                    </th>
+                    <th>
+                        Appointment Date
+                    </th>
+                    <th>
+                        Appointment Time
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var obj in Model)
+                {
+                    <tr>
+                        <td>@obj.Id</td>
+                        <td>@obj.Email</td>
+                        <td>@obj.Weight</td>
+                        <td>@obj.ProductPurity</td>
+                        <td>@obj.ApplicationSlot.Date</td>
+                        <td>@obj.ApplicationSlot.Time</td>
+
+
+
+                       
+                    </tr>
+                }
+            </tbody>
+        </table>
+        *@
+
+        <table id="myTable" class="table table-bordered table-stripped" style="width:100%">
+            <thead>
+                <tr>
+
+                    <th>ID </th>
+                    <th>Email</th>
+                    <th>Weight</th>
+                    <th>Product Purity</th>
+                   <th>Date</th>
+                   <th>Time</th>
+                  
+
+                </tr>
+            </thead>
+
+
+        </table>
+    </div>
+</body>
+@section Scripts {
+    <script src="~/js/selling.js"></script>
+    <script>
+        function generateReport() {
+            window.location.href = '@Url.Action("GenerateReport", "AdminSelling", new { area = "Admin" })';
+        }
+    </script>
+}

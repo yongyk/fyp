@@ -1,0 +1,132 @@
+﻿@model fyp.Models.ViewModels.ProductVM
+
+@{
+    ViewData["Title"] = "Product Management";
+}
+<body style="margin-top:100px;">
+<form method="post" enctype="multipart/form-data">
+    <div class="border p-3 mt-4">
+        <div class="row pb-2">
+                <h2>@(Model.Product.Id != 0? "Update": "Create") Product</h2>
+                <hr />
+        </div>
+                 <input asp-for="Product.Id" hidden />
+                 <input asp-for="Product.ImageUrl" hidden />
+
+                 <div class="row">
+                     <div class="col-10">
+                    <div class="mb-3 row p-1">
+                        <label class="p-0" asp-for="Product.Name"></label>
+                        <input asp-for="Product.Name" type="text" class="form-control" />
+                        <span asp-validation-for="Product.Name" class="text-danger"></span>
+                    </div>
+                    <div class="mb-3 row p-1">
+                        <label class="p-0" asp-for="Product.Description"></label>
+                        <textarea asp-for="Product.Description" class="form-control"></textarea>
+                        <span asp-validation-for="Product.Description" class="text-danger"></span>
+
+                    </div>
+                    <div class="mb-3 row p-1">
+                        <label class="p-0" asp-for="Product.Price"></label>
+                        <input asp-for="Product.Price" type="text" class="form-control" />
+                        <span asp-validation-for="Product.Price" class="text-danger"></span>
+                    </div>
+                    <div class="mb-3 row p-1">
+                        <label asp-for="Product.Quantity" class="control-label"></label>
+                        <input asp-for="Product.Quantity" class="form-control" type="number" min="0" />
+                        <span asp-validation-for="Product.Quantity" class="text-danger"></span>
+                    </div>
+                    <div class="mb-3 row p-1">
+                        <label class="p-0" asp-for="Product.CategoryId"></label>
+                        <select asp-for="@Model.Product.CategoryId" asp-items="@Model.CategoryList" class="form-select">
+                            <option disabled selected>==Select Category==</option>
+                        </select>
+                        <span asp-validation-for="Product.CategoryId" class="text-danger"></span>
+                    </div>
+                    <div class="mb-3 row p-1">
+                        <label asp-for="Product.ProductBrand" class="control-label"></label>
+                        <select asp-for="Product.ProductBrand" asp-items="@Model.BrandList" class="form-control"></select>
+                    </div>
+
+                    <!-- New dropdown for Product Metal -->
+                    <div class="mb-3 row p-1">
+                        <label asp-for="Product.ProductMetal" class="control-label"></label>
+                        <select asp-for="Product.ProductMetal" asp-items="@Model.MetalList" class="form-control"></select>
+                    </div>
+
+                    <!-- New dropdown for Product Purity -->
+                    <div class="mb-3 row p-1">
+                        <label asp-for="Product.ProductPurity" class="control-label"></label>
+                        <select asp-for="Product.ProductPurity" asp-items="@Model.PurityList" class="form-control"></select>
+                    </div>
+                    <div class="mb-3 row p-1">
+                        <label class="p-0" asp-for="Product.ImageUrl"></label>
+                        <input type="file" name="file" class="form-control" />
+
+                    </div>
+
+                    <div class="row">
+                        <div class="col-6 col-md-3">
+                            @if (Model.Product.Id != 0)
+                            {
+                                <button type="submit" class="btn btn-primary form-control">
+                                    Update
+                                </button>
+                            }
+                            else
+                            {
+                                <button type="submit" class="btn btn-primary form-control">
+                                    Create
+                                </button>
+                            }
+
+                        </div>
+                        @*col-md-3 means that if screen is smaller than medium it will take 3 columns else it will take 6 column*@
+                        <div class="col-6 col-md-3">
+                            <a asp-controller="Product" asp-action="Index" class="btn btn-outline-secondary form-control">
+                                Back To List
+                            </a>
+                        </div>
+
+
+                    </div>
+
+                </div>
+                     <div class="col-2">
+                      @*   <img src="@Model.Product.ImageUrl" width="100%" style="border-radius:5px; border:1px solid #bbb9b9" />*@
+
+
+                    @if (!string.IsNullOrEmpty(Model.Product.ImageUrl))
+                    {
+                        <img src="@Model.Product.ImageUrl" width="100%" style="border-radius:5px; border:1px solid #bbb9b9" />
+                    }
+                     
+                 </div>
+           
+    
+</form>
+</body>
+
+ @section Scripts{
+    <script>
+        tinymce.init({
+            selector: 'textarea',
+            // Only include plugins that are part of the free plan
+            plugins: 'anchor autolink charmap codesample emoticons image link lists media searchreplace table visualblocks wordcount',
+            toolbar: 'undo redo | blocks fontfamily fontsize | bold italic underline strikethrough | link image media table | addcomment showcomments | align lineheight | checklist numlist bullist indent outdent | emoticons charmap | removeformat',
+            setup: function (editor) {
+                editor.on('change', function () {
+                    editor.save(); // Synchronize TinyMCE content with the underlying textarea
+                });
+            }
+        });
+        // Ensure the TinyMCE content is synchronized before form submission
+        document.querySelector('form').addEventListener('submit', function (e) {
+            tinymce.triggerSave();
+        });
+    </script>
+
+     @{
+         <partial name="_ValidationScriptsPartial"/>
+     }
+ }

@@ -1,0 +1,26 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+
+
+<style>
+    .img-margin-top {
+        margin-top: 250px !important;
+    }
+</style>
+
+
+@model decimal
+@{
+    ViewData["Title"] = "Real Time Gold Price ";
+}
+<body style="margin-top:100px;">
+    <div class="container row pt-4">
+        <div class="col-12 text-center">
+            <h1>Latest Intraday Gold Price</h1>
+            <h3>The latest intraday price of gold is @Model USD per ounce.</h3>
+            <img src="~/img/price.jpg" alt="price" class="img-fluid mt-4 img-margin-top" style="margin-top:500px; max-width: 800px; height: auto;" />
+        </div>
+    </div>
+</body>
+

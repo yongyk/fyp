@@ -1,0 +1,93 @@
+﻿@model List<OrderHeader>
+@{
+    Layout = null;
+
+}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Order Report</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+
+
+
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        table, th, td {
+            border: 1px solid black;
+        }
+
+        th, td {
+            padding: 8px;
+            text-align: left;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .logo img {
+            max-width: 150px;
+            height: auto;
+        }
+
+        .company-details {
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+
+        <div class="company-details">
+            <strong>BullionTrade Sdn Bhd</strong><br />
+            Co-Labs, Lot 4-401 & 4-402, The Starling Mall, No. 6, Jalan SS 21/37, Damansara Utama, 47400 Petaling Jaya, Selangor, MALAYSIA.
+
+            <br />
+            Phone: (123) 456-7890<br />
+            Email: info@company.com
+        </div>
+    </div>
+    <h2>Order Report</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Phone Number</th>
+                <th>Payment Status</th>
+                <th>Order Total (RM)</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var order in Model)
+            {
+                <tr>
+                    <td>@order.Id</td>
+                    <td>@order.Name</td>
+                    <td>@order.PhoneNumber</td>
+                    <td>@order.PaymentStatus</td>
+                    <td>@order.OrderTotal.ToString("C")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</body>
+</html>

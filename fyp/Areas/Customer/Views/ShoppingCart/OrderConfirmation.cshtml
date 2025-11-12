@@ -1,0 +1,25 @@
+﻿@{
+    ViewData["Title"] = "Order Confirmation";
+}
+
+<style>
+    .img-margin-top {
+        margin-top: 400px !important;
+    }
+</style>
+
+
+
+
+
+@model int
+<body style="margin-top:100px;">
+<div class="container row pt-4">
+    <div class="col-12 text-center">
+        <h1>Order placed successfully</h1>
+      <h3> Your Order id is @Model </h3><br/>
+            <img src="~/img/Order1.jpg" alt="Order Confirmation" class="img-fluid mt-4 img-margin-top" style="margin-top:500px; max-width: 600px; height: auto;" />
+
+    </div>
+</div>
+</body>

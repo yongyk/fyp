@@ -1,0 +1,170 @@
+﻿@model fyp.Models.ViewModels.ShoppingCartVM
+@{
+    ViewData["Title"] = "Shopping Cart";
+}
+@*
+<form method="post">
+    <body style="margin-top:100px;">
+    <br />
+    <div class="card shadow border-0">
+           <h2>
+                        Shopping Cart
+                    </h2>
+                
+
+            
+        
+        <div class="card-body my-4">
+            <div class="row">
+            </div>
+            <div class="row mb-3 pb-3">
+                <div class="col-md-2 offset-md-1">
+                    <a asp-area="Customer" asp-Controller="Home" asp-action="Product" class="btn btn-outline-primary text-uppercase mb-5 btn-sm"><small>Continue Shopping</small></a>
+                </div>
+                <div class="col-md-10 offset-md-1">
+
+                        @foreach (var item in Model.ShoppingCartList)
+                        {
+                            <div class="row border-bottom pb-3">
+                                <div class="d-none d-lg-block col-lg-1 text-center py-2">
+                                    <img src="@item.Product.ImageUrl" class="rounded" width="100%" />
+                                </div>
+                                <div class="col-12 col-lg-6 pt-md-3">
+                                    <h5 class="text-uppercase text-secondary"><strong>@item.Product.Name</strong></h5>
+                                    <p><small>@Html.Raw(@item.Product.Description)</small></p>
+                                </div>
+                                <div class="col-12  col-lg-5 text-center row">
+                                    <div class="col-3 text-md-right pt-2 pt-md-4">
+                                        <h6 class="fw-semibold">
+                                            @item.Price.ToString("c")
+                                            <span class="text-muted">&nbsp;x&nbsp;</span>@item.Count
+                                        </h6>
+                                    </div>
+                                    <div class="col-6 col-sm-4 col-lg-6 pt-2">
+                                        <div class="w-75 btn-group" role="group">
+                                            <a asp-action="Plus" asp-area="Customer" asp-controller="ShoppingCart" asp-route-cId="@item.Id" class="btn btn-outline-primary bg-gradient py-2">
+                                                <i class="bi bi-plus-square"></i>
+                                            </a> &nbsp;
+                                            <a asp-action="Minus" asp-area="Customer" asp-controller="ShoppingCart" asp-route-cId="@item.Id" class="btn btn-outline-primary bg-gradient py-2">
+                                                <i class="bi bi-dash-square"></i>
+                                            </a>
+                                        </div>
+
+                                    </div>
+                                    <div class="col-3 col-sm-4 col-lg-2 offset-lg-1 text-right pt-2">
+                                        <a asp-action="Delete" asp-area="Customer" asp-controller="ShoppingCart" asp-route-cId="@item.Id" class="btn btn-danger bg-gradient py-2 ">
+                                            <i class="bi bi-trash-fill"></i>
+                                        </a>
+                                    </div>
+                                </div>
+
+                            </div>
+                        }
+
+
+                </div>
+            </div>
+            <div class="card-footer bg-white border-0">
+                <div class="row">
+                    <div class="col-md-4 offset-md-4">
+                        <ul class="list-group mb-4">
+                            <li class="d-flex justify-content-between align-items-center">
+                                <h5 class="text-dark fw-semibold text-uppercase"> Total (RM)</h5>
+                                <h4 class="text-dark fw-bolder">@Model.OrderHeader.OrderTotal.ToString("c")</h4>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-2 offset-md-5">
+                        <a asp-action="Summary" class="btn btn-primary border-0 bg-gradient w-100 py-2">Summary</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        </body>
+</form>
+*@
+
+
+
+<form method="post" onsubmit="return checkAndRefreshForZeroPriceItems()">
+    <body style="margin-top:50px;">
+    <div class="container">
+        <h2 class="mb-4 text-center">Shopping Cart</h2>
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <!-- Shopping Cart Items -->
+                @foreach (var item in Model.ShoppingCartList)
+                {
+                    <div class="row py-3 border-bottom">
+                        <div class="col-md-2 text-center">
+
+                                @if (@item.Product.ImageUrl != "\\images\\product\\default.jpg")
+                                {
+                                    <img src="@item.Product.ImageUrl" alt="@item.Product.Name" class="img-fluid rounded">
+                                }
+                                else
+                                {
+                                    <img src="https://placehold.co/100x100/png" class="img-fluid rounded" />
+                                }
+
+                           @* <img src="@item.Product.ImageUrl" alt="@item.Product.Name" class="img-fluid rounded">*@
+                        </div>
+                        <div class="col-md-5">
+                            <h5>@item.Product.Name</h5>
+                            <p>@Html.Raw(item.Product.Description)</p>
+                        </div>
+                        <div class="col-md-3 text-md-center">
+                            <span class="text-dark fw-bold">@item.Price.ToString("c")</span>
+                            <span class="text-muted"> x @item.Count</span>
+                        </div>
+                        <div class="col-md-2 d-flex justify-content-between align-items-center">
+                            <button asp-action="Plus" asp-route-cId="@item.Id" class="btn btn-sm btn-outline-secondary">
+                                <i class="bi bi-plus"></i>
+                            </button>
+                            <button asp-action="Minus" asp-route-cId="@item.Id" class="btn btn-sm btn-outline-secondary">
+                                <i class="bi bi-dash"></i>
+                            </button>
+                            <button asp-action="Delete" asp-route-cId="@item.Id" class="btn btn-sm btn-danger">
+                                <i class="bi bi-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                }
+
+                <!-- Total and Actions -->
+                <div class="card-footer mt-4 bg-white">
+                    <div class="row">
+                        <div class="col-md-4 offset-md-4 text-center">
+                            <h5>Total (RM)</h5>
+                            <h3>@Model.OrderHeader.OrderTotal.ToString("c")</h3>
+                        </div>
+                         @if (Model.ShoppingCartList.Any())
+                         {
+                        <div class="col-md-4 text-right">
+                            <a asp-action="Summary" class="btn btn-primary">Proceed to Summary</a>
+                        </div>
+                         }
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Continue Shopping Button -->
+        <div class="text-center mt-4">
+            <a asp-controller="Home" asp-action="Product" class="btn btn-outline-primary">Continue Shopping</a>
+        </div>
+    </div>
+    </body>
+</form>
+<script>
+    function checkAndRefreshForZeroPriceItems() {
+        var hasZeroPriceItem = @Json.Serialize(Model.ShoppingCartList.Any(item => item.Price == 0));
+        if (hasZeroPriceItem) {
+            location.reload();
+            return false;
+        }
+        return true;
+    }
+</script>

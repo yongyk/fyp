@@ -1,0 +1,355 @@
+﻿@model fyp.Models.ViewModels.ShoppingCartVM
+@{
+	ViewData["Title"] = "Summary";
+}
+
+@*
+<form method="post">
+	<br />
+	<div class="container">
+		<div class="card shadow border-0">
+			
+			<div class="card-header bg-secondary bg-gradient text-light ml-0 py-4">
+				<div class="row px-4">
+					<div class="col-6">
+						<h5 class="pt-2 text-white">
+							Order Summary
+						</h5>
+					</div>
+				<div class="col-6 text-end">
+					<a asp-action="Index"  class="btn btn-outline-danger btn-sm">Back to Cart</a>
+				</div>
+				</div>
+			</div>
+			<div class="card-body">
+				<div class="container rounded p-2">
+					<div class="row">
+						<div class="col-12 col-lg-6 pb-4">
+							<div class="row">
+								<h4 class="d-flex justify-content-between align-items-center mb-3">
+									<span class="text-info">Shipping Details:</span>
+								</h4>
+							</div>
+							<div class="row my-1">
+								<div class="col-3">
+									<label>Name</label>
+								</div>
+								<div class="col-9">
+									<input asp-for="OrderHeader.Name"  class="form-control" />
+									<span asp-validation-for="OrderHeader.Name" class="text-danger"></span>
+								</div>
+							</div>
+							<div class="row my-1">
+								<div class="col-3">
+									<label>Phone</label>
+								</div>
+								<div class="col-9">
+									<input asp-for="OrderHeader.PhoneNumber" class="form-control" />
+									<span asp-validation-for="OrderHeader.PhoneNumber" class="text-danger"></span>
+								</div>
+							</div>
+							<div class="row my-1">
+								<div class="col-3">
+									<label>Street Address</label>
+								</div>
+								<div class="col-9">
+									<input asp-for="OrderHeader.StreetAddress" class="form-control" />
+									<span asp-validation-for="OrderHeader.StreetAddress" class="text-danger"></span>
+								</div>
+							</div>
+							<div class="row my-1">
+								<div class="col-3">
+									<label>City</label>
+								</div>
+								<div class="col-9">
+									<input asp-for="OrderHeader.City" class="form-control" />
+									<span asp-validation-for="OrderHeader.City" class="text-danger"></span>
+								</div>
+							</div>
+							<div class="row my-1">
+								<div class="col-3">
+									<label>State</label>
+								</div>
+								<div class="col-9">
+									<input asp-for="OrderHeader.State" class="form-control" />
+									<span asp-validation-for="OrderHeader.State" class="text-danger"></span>
+								</div>
+							</div>
+							<div class="row my-1">
+								<div class="col-3">
+									<label>Postal Code</label>
+								</div>
+								<div class="col-9">
+									<input asp-for="OrderHeader.PostalCode" class="form-control" />
+									<span asp-validation-for="OrderHeader.PostalCode" class="text-danger"></span>
+								</div>
+							</div>
+						</div>
+						<div class="col-12 col-lg-5 offset-lg-1">
+							<h4 class="d-flex justify-content-between align-items-center mb-3">
+								<span class="text-info">Order Summary:</span>
+							</h4>
+							<ul class="list-group mb-3">
+								@foreach(var details in Model.ShoppingCartList){
+								<li class="list-group-item d-flex justify-content-between">
+									<div>
+										<h6 class="my-0">@details.Product.Name</h6>
+										<small class="text-muted">Quantity: @details.Count</small>
+									</div>
+									<span class="text-muted">@((details.Price*details.Count).ToString("c")) </span>
+								</li>
+								}
+
+								<li class="list-group-item d-flex justify-content-between bg-light">
+									<small class="text-info">Total (USD)</small>
+									<strong class="text-info">@Model.OrderHeader.OrderTotal.ToString("c")</strong>
+								</li>
+							</ul>
+						</div>
+					</div>
+				</div>
+			</div>
+			@*
+			<div class="card-footer">
+				<div class="row">
+					<div class="col-12 col-md-8 pt-2">
+						<p style="color:maroon; font-size:14px;">Estimate Arrival Date:
+							
+						</p>
+					</div>
+					*@
+					@*
+					<div class="col-12 col-md-4">
+						<button type="submit" value="Place Order" class="btn btn-primary form-control">Place Order</button>
+					</div>
+				</div>
+			</div>
+			
+		</div>
+	</div>
+</form>
+					*@
+
+@*
+<form method="post">
+    <div class="container my-5">
+        <div class="card shadow-lg border-0">
+            <div class="card-header bg-primary text-white">
+                <h3 class="mb-0">Order Summary</h3>
+            </div>
+            <div class="card-body">
+                <!-- Shipping Details -->
+                <div class="row mb-4">
+                    <div class="col-lg-6">
+                        <h5 class="mb-3 text-secondary">Shipping Details</h5>
+						<div class="card-body">
+							<div class="container rounded p-2">
+								<div class="row">
+									<div class="col-12 col-lg-6 pb-4">
+										<div class="row">
+											<h4 class="d-flex justify-content-between align-items-center mb-3">
+												<span class="text-info">Shipping Details:</span>
+											</h4>
+										</div>
+										<div class="row my-1">
+											<div class="col-3">
+												<label>Name</label>
+											</div>
+											<div class="col-9">
+												<input asp-for="OrderHeader.Name" class="form-control" />
+												<span asp-validation-for="OrderHeader.Name" class="text-danger"></span>
+											</div>
+										</div>
+										<div class="row my-1">
+											<div class="col-3">
+												<label>Phone</label>
+											</div>
+											<div class="col-9">
+												<input asp-for="OrderHeader.PhoneNumber" class="form-control" />
+												<span asp-validation-for="OrderHeader.PhoneNumber" class="text-danger"></span>
+											</div>
+										</div>
+										<div class="row my-1">
+											<div class="col-3">
+												<label>Street Address</label>
+											</div>
+											<div class="col-9">
+												<input asp-for="OrderHeader.StreetAddress" class="form-control" />
+												<span asp-validation-for="OrderHeader.StreetAddress" class="text-danger"></span>
+											</div>
+										</div>
+										<div class="row my-1">
+											<div class="col-3">
+												<label>City</label>
+											</div>
+											<div class="col-9">
+												<input asp-for="OrderHeader.City" class="form-control" />
+												<span asp-validation-for="OrderHeader.City" class="text-danger"></span>
+											</div>
+										</div>
+										<div class="row my-1">
+											<div class="col-3">
+												<label>State</label>
+											</div>
+											<div class="col-9">
+												<input asp-for="OrderHeader.State" class="form-control" />
+												<span asp-validation-for="OrderHeader.State" class="text-danger"></span>
+											</div>
+										</div>
+										<div class="row my-1">
+											<div class="col-3">
+												<label>Postal Code</label>
+											</div>
+											<div class="col-9">
+												<input asp-for="OrderHeader.PostalCode" class="form-control" />
+												<span asp-validation-for="OrderHeader.PostalCode" class="text-danger"></span>
+											</div>
+										</div>
+									</div>
+                    </div>
+                    
+                    <!-- Order Items Summary -->
+                    <div class="col-lg-6">
+                        <h5 class="mb-3 text-secondary">Items Ordered</h5>
+                        <ul class="list-group">
+                            @foreach(var item in Model.ShoppingCartList)
+                            {
+                                <li class="list-group-item d-flex justify-content-between align-items-center">
+                                    @item.Product.Name
+                                    <span>
+                                        @item.Count x @item.Price.ToString("c")
+                                    </span>
+                                </li>
+                            }
+                            <li class="list-group-item d-flex justify-content-between align-items-center bg-light">
+                                <span class="fw-bold">Total</span>
+                                <span class="fw-bold">@Model.OrderHeader.OrderTotal.ToString("c")</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="card-footer bg-white">
+                <div class="text-center">
+                    <button type="submit" class="btn btn-success w-50">Place Order</button>
+                </div>
+                <div class="text-center mt-3">
+                    <a asp-action="Index" class="btn btn-outline-secondary btn-sm">Back to Cart</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+*@
+
+
+<form method="post">
+	<div id="shippingDetails" class="container my-5">
+        <div class="card shadow-lg border-0">
+            <div class="card-header bg-primary text-white">
+                <h3 class="mb-0">Order Summary</h3>
+            </div>
+            <div class="card-body">
+                <!-- Shipping Details -->
+                <div class="row mb-4">
+                    <div class="col-lg-6">
+                        <h5 class="mb-3 text-secondary">Shipping Details</h5>
+                        <div class="mb-3">
+                            <label class="form-label">Name</label>
+							<input asp-for="OrderHeader.Name" class="form-control" id="nameInput" />
+                            <span asp-validation-for="OrderHeader.Name" class="text-danger"></span>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Phone</label>
+							<input asp-for="OrderHeader.PhoneNumber" class="form-control" id="phoneInput" />
+                            <span asp-validation-for="OrderHeader.PhoneNumber" class="text-danger"></span>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Street Address</label>
+							<input asp-for="OrderHeader.StreetAddress" class="form-control" id="streetInput" />
+                            <span asp-validation-for="OrderHeader.StreetAddress" class="text-danger"></span>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">City</label>
+                            <input asp-for="OrderHeader.City" class="form-control" id="cityInput" />
+                            <span asp-validation-for="OrderHeader.City" class="text-danger"></span>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">State</label>
+                            <input asp-for="OrderHeader.State" class="form-control" id="stateInput" />
+                            <span asp-validation-for="OrderHeader.State" class="text-danger"></span>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Postal Code</label>
+                            <input asp-for="OrderHeader.PostalCode" class="form-control" id="postalCodeInput"/>
+                            <span asp-validation-for="OrderHeader.PostalCode" class="text-danger"></span>
+                        </div>
+                    </div>
+                    
+                    <!-- Order Items Summary -->
+                    <div class="col-lg-6">
+                        <h5 class="mb-3 text-secondary">Items Ordered</h5>
+                        <ul class="list-group">
+                            @foreach(var item in Model.ShoppingCartList)
+                            {
+                                <li class="list-group-item d-flex justify-content-between align-items-center">
+                                    @item.Product.Name
+                                    <span>
+                                        @item.Count x @item.Price.ToString("c")
+                                    </span>
+                                </li>
+                            }
+                            <li class="list-group-item d-flex justify-content-between align-items-center bg-light">
+                                <span class="fw-bold">Total</span>
+                                <span class="fw-bold">@Model.OrderHeader.OrderTotal.ToString("c")</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="card-footer bg-white">
+                <div class="text-center">
+					@if (Model.OrderHeader.OrderTotal <= 0)
+					{
+						<div class="alert alert-warning mb-3" role="alert">
+							Your order total is 0. You cannot place an order with no value, even if there are items in your cart.
+						</div>
+						<button type="button" class="btn btn-secondary w-50" disabled>Place Order</button>
+					}
+					else
+					{
+						@*newly changed*@
+						<button type="submit" id="placeOrderButton" class="btn btn-success w-50" disabled>Place Order</button>
+						@*<button type="submit" class="btn btn-success w-50" @(ViewBag.IsProfileComplete ? "" : "disabled")>Place Order</button>*@
+
+					}
+				</div>
+                <div class="text-center mt-3">
+                    <a asp-action="Index" class="btn btn-outline-secondary btn-sm">Back to Cart</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+
+@section Scripts {
+	<script>
+		document.addEventListener('DOMContentLoaded', function () {
+			const inputs = document.querySelectorAll('#shippingDetails input');
+			const placeOrderButton = document.getElementById('placeOrderButton');
+
+			function updateButtonState() {
+				let allFilled = true;
+				inputs.forEach(input => {
+					if (input.value.trim() === '') {
+						allFilled = false;
+					}
+				});
+				placeOrderButton.disabled = !allFilled;
+			}
+
+			inputs.forEach(input => input.addEventListener('keyup', updateButtonState));
+			updateButtonState(); // Check on initial load
+		});
+	</script>
+}

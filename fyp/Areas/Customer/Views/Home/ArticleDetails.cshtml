@@ -1,0 +1,116 @@
+﻿@model Article
+@{
+    ViewData["Title"] = "Read Article ";
+
+
+}
+@*<form method="post">*@
+<body style="margin-top:150px">
+    <div class="container mt-4">
+        <div class="row justify-content-center">
+            <div class="col-md-10">
+                <div class="card">
+                    <div class="text-center">
+                        <!-- Article image at the top -->
+                        <img src="@Model.ImageUrl" alt="@Model.Title" class="card-img-top mx-auto d-block img-fluid" style="max-width: 30%; height:auto;">
+                    </div>
+                    <div class="card-body text-center">
+                        <h2 class="card-title">@Model.Title</h2>
+                        <p class="card-text">@Html.Raw(Model.Content)</p>
+                        <p class="card-text" style="font-weight:bold;">By @Model.Author on @Model.DateCreated</p>
+                        <!-- Like and Share buttons -->
+                      @*  <button id="likeButton" class="btn btn-success" asp-area="Customer" asp-controller="Home" asp-action="IndexArticle">Back</button>*@
+
+                       <button id="likeButton" class="btn btn-primary" onclick="toggleLike('@Model.Id')">Like</button>
+
+                      
+
+                        <button id="shareButton" class="btn btn-secondary" onclick="shareArticle()">Share</button>
+
+                      
+                      <a href="@Url.Action("IndexArticle", "Home", new { area = "Customer" })" class="btn btn-success">Back</a>
+
+                        <button class="btn btn-primary" onclick="printArticle()">Download Article</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+@*</form>*@
+
+<script>
+    function printArticle() {
+        window.print();
+    }
+    
+    document.addEventListener('DOMContentLoaded', (event) => {
+        updateLikeButton('@Model.Id');
+    });
+    
+    
+    function toggleLike(articleId) {
+        let likedArticles = JSON.parse(localStorage.getItem('likedArticles')) || [];
+        if (likedArticles.includes(articleId)) {
+            likedArticles = likedArticles.filter(id => id !== articleId);
+        } else {
+            likedArticles.push(articleId);
+        }
+        localStorage.setItem('likedArticles', JSON.stringify(likedArticles));
+        updateLikeButton(articleId);
+    }
+
+    function updateLikeButton(articleId) {
+        let likedArticles = JSON.parse(localStorage.getItem('likedArticles')) || [];
+        let likeButton = document.getElementById('likeButton');
+        if (likedArticles.includes(articleId)) {
+            likeButton.classList.remove('btn-primary');
+            likeButton.classList.add('btn-danger');
+            likeButton.textContent = 'Unlike';
+        } else {
+            likeButton.classList.remove('btn-danger');
+            likeButton.classList.add('btn-primary');
+            likeButton.textContent = 'Like';
+        }
+    }
+    
+
+  
+    
+
+    function shareArticle() {
+        if (navigator.share) {
+            navigator.share({
+                title: '@Model.Title',
+                text: 'Check out this article: @Model.Title',
+                url: window.location.href
+            }).then(() => {
+                console.log('Article shared successfully');
+            }).catch((error) => {
+                console.error('Error sharing the article:', error);
+            });
+        } else {
+            alert('Your browser does not support the Web Share API.');
+        }
+    }
+
+</script>
+
+<style>
+    @@media print {
+    
+        body * {
+            visibility: hidden;
+        }
+      
+        .card, .card * {
+            visibility: visible;
+        }
+    
+        .card {
+            position: absolute;
+            left: 0;
+            top: 0;
+        }
+    }
+</style>

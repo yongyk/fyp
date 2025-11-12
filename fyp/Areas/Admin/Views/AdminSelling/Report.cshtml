@@ -1,0 +1,98 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@model List<Selling>
+@{
+    Layout = null;
+
+}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Appointment Report</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+
+
+      
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        table, th, td {
+            border: 1px solid black;
+        }
+
+        th, td {
+            padding: 8px;
+            text-align: left;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .logo img {
+            max-width: 150px;
+            height: auto;
+        }
+
+        .company-details {
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+      
+        <div class="company-details">
+            <strong>BullionTrade Sdn Bhd</strong><br />
+            Co-Labs, Lot 4-401 & 4-402, The Starling Mall, No. 6, Jalan SS 21/37, Damansara Utama, 47400 Petaling Jaya, Selangor, MALAYSIA.
+
+            <br />
+            Phone: (123) 456-7890<br />
+            Email: info@company.com
+        </div>
+    </div>
+    <h2>Appointment Report</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Email</th>
+                <th>Weight</th>
+                <th>Product Purity</th>
+                <th>Date</th>
+                <th>Time</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var selling in Model)
+            {
+                <tr>
+                    <td>@selling.Id</td>
+                    <td>@selling.Email</td>
+                    <td>@selling.Weight</td>
+                    <td>@selling.ProductPurity</td>
+                    <td>@selling.ApplicationSlot.Date</td>
+                    <td>@selling.ApplicationSlot.Time</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</body>
+</html>

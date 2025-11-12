@@ -1,0 +1,422 @@
+﻿
+
+@model ShoppingCart
+@{
+    ViewData["Title"] = "Product Details";
+}
+@*
+<form method="post">
+    <input asp-for="ProductId" hidden />
+    <div class="card shadow border-0 mt-4">
+        <div class="card-header bg-secondary bg-gradient text-light py-4">
+            <div class="row">
+                <div class="col-12 text-center">
+                    <h3 class="text-white text-uppercase">@Model.Product.Name</h3>
+                </div>
+            </div>
+        </div>
+        <div class="card-body">
+            <div class="py-3">
+                <div class="row">
+                    <div class="col-6 col-md-2 offset-lg-1 pb-1">
+                        <a class="btn btn-outline-primary bg-gradient mb-5 fw-semibold btn-sm text-uppercase">
+                            <small>Back to home</small>
+                        </a>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-12 col-lg-3 offset-lg-1 text-center mb-3">
+                        <img src="@Model.Product.ImageUrl" width="100%" class="rounded" />
+                    </div>
+                    <div class="col-12 col-lg-6 offset-lg-1">
+
+                        <div class="col-12 col-md-6 pb-4">
+                            <span class="badge">@Model.Product.Category.Name</span>
+                        </div>
+                      
+                        <div class="row ps-2">
+                            <h6 class="text-dark text-opacity-50  pb-2">
+                                List Price:
+                                <span>
+                                    @Model.Product.Price.ToString("c")
+                                </span>
+                            </h6>
+                        </div>
+                        *@
+                        @*
+                        <div class="row text-center ps-2">
+                            <div class="p-1 col-3 col-lg-2 bg-white border-bottom">
+                                <div class="text-dark text-opacity-50 fw-semibold">Quantity</div>
+                            </div>
+                            <div class="p-1 col-3 col-lg-2 bg-white border-bottom">
+                                <div class="text-dark text-opacity-50 fw-semibold">1-50</div>
+                            </div>
+                            <div class="p-1 col-3 col-lg-2 bg-white border-bottom">
+                                <div class="text-dark text-opacity-50 fw-semibold">51-100</div>
+                            </div>
+                            <div class="p-1 col-3 col-lg-2 bg-white border-bottom">
+                                <div class="text-dark text-opacity-50 fw-semibold">100+</div>
+                            </div>
+                        </div>
+                        <div class="row text-center ps-2">
+                            <div class="p-1 col-3 col-lg-2 bg-white text-warning fw-bold">
+                                <div>Price</div>
+                            </div>
+                            <div class="p-1 col-3 col-lg-2 bg-white text-warning fw-bold">
+                                <div>Price</div>
+                            </div>
+                            <div class="p-1 col-3 col-lg-2 bg-white text-warning fw-bold">
+                                <div>Price50</div>
+                            </div>
+                            <div class="p-1 col-3 col-lg-2 bg-white text-warning fw-bold">
+                                <div>Price100</div>
+                            </div>
+                            *@
+                            @*
+                        </div>
+                        <div class="row pl-2 my-3">
+                        <p class="text-secondary lh-sm">@Html.Raw(Model.Product.Description)</p>
+                        </div>
+                    <div class="row pl-2 my-3">
+                        <div class="text-muted">Brand: @Model.Product.ProductBrand</div>
+                        <div class="text-muted">Metal: @Model.Product.ProductMetal</div>
+                        <div class="text-muted">Purity: @Model.Product.ProductPurity</div>
+                        </div>
+                        
+                    <div class="card-body pb-0">
+                        <p class="text-muted ">Quantity Available: @Model.Product.Quantity</p>
+                    </div>
+                    
+                        <div class="row pl-2 mb-3">
+                            <div class="col-md-4">
+                                <div class="input-group mb-3">
+                                    <span class="input-group-text bg-primary text-white border-0 fw-semibold"
+                                          id="inputGroup-sizing-default">
+                                        Count
+                                    </span>
+                                    <input asp-for="Count" type="number" value="1" class="form-control text-end"
+                                           aria-label="Sizing example input" aria-describedby="inputGroup-sizing-default" />
+
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-12 col-md-6 pb-1">
+                                <button type="submit" 
+                                        class="btn btn-primary bg-gradient  w-100 py-2 text-uppercase fw-semibold">
+                                    Add to Cart 
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+*@
+
+
+@*
+<form method="post">
+    <input asp-for="ProductId" hidden />
+    <body style="margin-top:120px;"></body>
+    <!-- Main card for product details -->
+    
+        
+        <div class="card-body">
+            <!-- Row for image and quick details -->
+            <div class="row">
+                <div class="col-md-5">
+                    <img src="@Model.Product.ImageUrl" alt="Image of @Model.Product.Name" class="img-fluid rounded">
+                </div>
+                <div class="col-md-7">
+                    <h3 class="text-primary">@Model.Product.Price.ToString("C")</h3>
+                    <span class="badge bg-secondary">@Model.Product.Category.Name</span>
+
+                    <p class="mt-3">@Html.Raw(Model.Product.Description)</p>
+                    <div>
+                        <span class="text-muted">Brand: @Model.Product.ProductBrand</span><br>
+                        <span class="text-muted">Metal: @Model.Product.ProductMetal</span><br>
+                        <span class="text-muted">Purity: @Model.Product.ProductPurity</span><br>
+                        <span class="text-muted">Quantity Available: @Model.Product.Quantity</span>
+                    </div>
+
+                    <!-- Quantity and Add to Cart -->
+                    <div class="row mt-3">
+                        <div class="col-md-6">
+                            <div class="input-group mb-3">
+                                <span class="input-group-text bg-primary text-white">Count</span>
+                                <input asp-for="Count" type="number" value="1" class="form-control" aria-label="Quantity">
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <button type="submit" class="btn btn-primary bg-gradient w-100">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Back to home link -->
+            <div class="row mt-4">
+                <div class="col-12">
+                    <a href="/" class="btn btn-outline-light bg-gradient">Back to Home</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+*@
+
+<style>
+    /* Quick-zoom Container */
+    .img-hover-zoom--quick-zoom img {
+        transform-origin: 0 0;
+        transition: transform .25s, visibility .25s ease-in;
+    }
+
+    /* The Transformation */
+    .img-hover-zoom--quick-zoom:hover img {
+        transform: scale(1.2);
+    }
+
+    .img-hover-zoom {
+        height: 500px; /* Modify this according to your need */
+        overflow: hidden; /* Removing this will break the effects */
+        position: relative;
+    }
+</style>
+<body style="margin-top:120px">
+<form method="post">
+    <input asp-for="ProductId" hidden />
+
+    <!-- Main card for product details with a new layout and more distinct styling -->
+    <div class="card border-0 mt-5 shadow-lg">
+        <div class="card-header ">
+        </div>
+        
+        <div class="card-body bg-light">
+            <div class="row g-4">
+                <!-- Swap image and details sides -->
+                <div class="col-lg-7">
+                    <h4 class="text-success">@Model.Product.Price.ToString("C")</h4>
+                    <span class="badge bg-info">@Model.Product.Category.Name</span>
+
+                    <!-- Use a more narrative style for the description -->
+                    <p class="mt-4 fst-italic">@Html.Raw(Model.Product.Description)</p>
+
+                    <div class="text-secondary">
+                        <p>Brand: @Model.Product.ProductBrand</p>
+                        <p>Metal: @Model.Product.ProductMetal</p>
+                        <p>Purity: @Model.Product.ProductPurity</p>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                        @if (Model.Product.ImageUrl != "\\images\\product\\default.jpg")
+                        {
+                            <div class=" img-hover-zoom--quick-zoom">
+                                <img src="@Model.Product.ImageUrl" alt="Image of @Model.Product.Name" class="img-fluid rounded">
+                            </div>
+                        }
+                        else
+                        {
+                            <img src="https://placehold.co/500x600/png" class="img-fluid rounded" />
+                        }
+
+                </div>
+            </div>
+
+            <!-- Enhanced interaction area -->
+            <div class="row mt-3 align-items-center">
+                <div class="col-md-3">
+                    <div class="input-group mb-3">
+                        <input asp-for="Count" type="number" class="form-control text-center" aria-label="Quantity" value="1" min="1" max="@ViewBag.MaxQuantity">
+                    </div>
+                </div>
+                <div class="col-md-3">
+                        <button type="submit" class="btn btn-warning bg-gradient w-100"
+                        @(Model.Product.Quantity == 0 ? "disabled" : "")>
+                            @(Model.Product.Quantity == 0 ? "Sold Out" : "Add to Cart")
+                        </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modified footer link -->
+        <div class="card-footer bg-transparent border-0">
+            <div class="text-center">
+                <a asp-action="Product" class="btn btn-outline-primary w-20">Explore More Products</a>
+            </div>
+        </div>
+    </div>
+</form>
+
+</body>
+
+
+
+
+@*
+<body style="margin-top:120px">
+<form method="post">
+    <input asp-for="ProductId" hidden />
+
+    <!-- Main card for product details with a new layout and more distinct styling -->
+    <div class="card border-0 mt-5 shadow-lg">
+        <div class="card-header">
+        </div>
+
+        <div class="card-body bg-light">
+            <div class="row g-4">
+                <!-- Swap image and details sides -->
+                <div class="col-lg-4 image-container">
+                    @if (Model.Product.ImageUrl != "\\images\\product\\default.jpg")
+                    {
+                        <img src="@Model.Product.ImageUrl" alt="Image of @Model.Product.Name" class="img-fluid rounded product-image">
+                    }
+                    else
+                    {
+                        <img src="https://placehold.co/500x600/png" class="img-fluid rounded product-image" />
+                    }
+                </div>
+                <div class="col-lg-8">
+                    <h4 class="text-success">@Model.Product.Price.ToString("C")</h4>
+                    <span class="badge bg-info">@Model.Product.Category.Name</span>
+
+                    <!-- Use a more narrative style for the description -->
+                    <p class="mt-4 fst-italic">@Html.Raw(Model.Product.Description)</p>
+
+                    <div class="text-secondary">
+                        <p>Brand: @Model.Product.ProductBrand</p>
+                        <p>Metal: @Model.Product.ProductMetal</p>
+                        <p>Purity: @Model.Product.ProductPurity</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Enhanced interaction area -->
+            <div class="row mt-3 align-items-center">
+                <div class="col-md-3">
+                    <div class="input-group mb-3">
+                        <input asp-for="Count" type="number" class="form-control text-center" aria-label="Quantity" value="1" min="1" max="@ViewBag.MaxQuantity">
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <button type="submit" class="btn btn-warning bg-gradient w-100"
+                        @(Model.Product.Quantity == 0 ? "disabled" : "")>
+                        @(Model.Product.Quantity == 0 ? "Sold Out" : "Add to Cart")
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modified footer link -->
+        <div class="card-footer bg-transparent border-0">
+            <div class="text-center">
+                <a asp-action="Product" class="btn btn-outline-primary w-20">Explore More Products</a>
+            </div>
+        </div>
+    </div>
+</form>
+*@
+
+
+
+@*
+<body style="margin-top:120px">
+<form method="post">
+    <input asp-for="ProductId" hidden />
+
+    <!-- Main card for product details with a new layout and more distinct styling -->
+    <div class="card border-0 mt-5 shadow-lg">
+        <div class="card-header">
+        </div>
+
+        <div class="card-body bg-light">
+            <div class="row g-4">
+                <!-- Swap image and details sides -->
+                <div class="col-lg-7">
+                    <h4 class="text-success">@Model.Product.Price.ToString("C")</h4>
+                    <span class="badge bg-info">@Model.Product.Category.Name</span>
+
+                    <!-- Use a more narrative style for the description -->
+                    <p class="mt-4 fst-italic">@Html.Raw(Model.Product.Description)</p>
+
+                    <div class="text-secondary">
+                        <p>Brand: @Model.Product.ProductBrand</p>
+                        <p>Metal: @Model.Product.ProductMetal</p>
+                        <p>Purity: @Model.Product.ProductPurity</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 image-container">
+                    @if (Model.Product.ImageUrl != "\\images\\product\\default.jpg")
+                    {
+                        <img src="@Model.Product.ImageUrl" alt="Image of @Model.Product.Name" class="img-fluid rounded product-image">
+                    }
+                    else
+                    {
+                        <img src="https://placehold.co/500x600/png" class="img-fluid rounded product-image" />
+                    }
+                </div>
+            </div>
+
+            <!-- Enhanced interaction area -->
+            <div class="row mt-3 align-items-center">
+                <div class="col-md-3">
+                    <div class="input-group mb-3">
+                        <input asp-for="Count" type="number" class="form-control text-center" aria-label="Quantity" value="1" min="1" max="@ViewBag.MaxQuantity">
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <button type="submit" class="btn btn-warning bg-gradient w-100"
+                        @(Model.Product.Quantity == 0 ? "disabled" : "")>
+                        @(Model.Product.Quantity == 0 ? "Sold Out" : "Add to Cart")
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modified footer link -->
+        <div class="card-footer bg-transparent border-0">
+            <div class="text-center">
+                <a asp-action="Product" class="btn btn-outline-primary w-20">Explore More Products</a>
+            </div>
+        </div>
+    </div>
+</form>
+
+<!-- Add your custom CSS and JavaScript here -->
+<style>
+    .image-container {
+        position: relative;
+        overflow: hidden;
+        width: 100%;
+        height: 100%;
+    }
+
+    .product-image {
+        display: block;
+        width: 100%;
+        height: auto;
+        transition: transform 0.5s ease;
+    }
+
+    .image-container:hover .product-image {
+        transform: scale(1.2);
+    }
+</style>
+
+<script>
+    document.querySelectorAll('.image-container').forEach(container => {
+        container.addEventListener('mousemove', function(e) {
+            const rect = this.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            const img = this.querySelector('.product-image');
+            img.style.transformOrigin = `${x}px ${y}px`;
+        });
+    });
+</script>
+</body>
+*@

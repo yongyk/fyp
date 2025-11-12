@@ -1,0 +1,66 @@
+﻿@model List<AppointmentSlot>
+@{
+    ViewData["Title"] = "Appointment Slot";
+}
+<body style="margin-top:100px;">
+    <div class="container">
+        <div class="row pt-4 pb-3">
+            <div class="col-6">
+                <h2>Appointment Slot List</h2>
+            </div>
+
+            <div class="col-6 text-end">
+                <a asp-controller="AppointmentSlot" asp-action="Create" class="btn btn-primary">
+                    <i class="bi bi-plus-circle"></i> Create new Slot
+                </a>
+            </div>
+        </div>
+        <table class="table table-bordered table-stripped">
+            <thead>
+                <tr>
+                    <th>
+                        Category Id
+                    </th>
+                    <th>
+                        Category Name
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var obj in Model)
+                {
+                    <tr>
+                        <td>@obj.Id</td>
+                        <td>@obj.Date</td>
+                        <td>@obj.Time</td>
+
+                        <td>
+                            <div class="w-75 btn-group" role="group">
+                                <a asp-controller="AppointmentSlot" asp-action="Edit" asp-route-id="@obj.Id" class="btn btn-primary mx-2">
+                                    <i class="bi bi-pen"></i> Edit
+                                </a>
+                            @*    <a asp-controller="AppointmentSlot" asp-action="Delete" asp-route-id="@obj.Id" class="btn btn-danger mx-2">
+                                    <i class="bi bi-pen"></i> Delete
+                                </a>*@
+                              @*  <a onClick=Delete('/admin/AppointmentSlot/Delete/@obj.Id') class="btn btn-danger mx-2" ><i class="bi bi-trash-fill"></i> Delete </a>*@
+
+                                <a onClick="Delete('/admin/AppointmentSlot/Delete/@obj.Id', this)" class="btn btn-danger mx-2" data-id="@obj.Id">
+                                    <i class="bi bi-trash-fill"></i> Delete
+                                </a>
+
+
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</body>
+
+@section Scripts {
+    <script src="~/js/appointment.js"></script>
+
+ 
+
+}
